@@ -2,6 +2,8 @@ if get_option('resize-pool')
 	config_h.set('USE_RESIZE_POOL', '1')
 endif
 
+dep_drm_glue = cc.find_library('_drm_glue')
+
 srcs_toytoolkit = [
 	'window.c',
 	xdg_shell_client_protocol_h,
@@ -101,6 +103,31 @@ simple_clients = [
 		'deps': [ 'egl', 'glesv2', 'gbm' ],
 		'options': [ 'renderer-gl' ]
 	},
+
+		{
+		'name': 'dmabuf-egl-glue',
+		'sources': [
+			'simple-dmabuf-egl-glue.c',
+			linux_dmabuf_unstable_v1_client_protocol_h,
+			linux_dmabuf_unstable_v1_protocol_c,
+			linux_explicit_synchronization_unstable_v1_client_protocol_h,
+			linux_explicit_synchronization_unstable_v1_protocol_c,
+			xdg_shell_client_protocol_h,
+			xdg_shell_protocol_c,
+			weston_direct_display_client_protocol_h,
+			weston_direct_display_protocol_c,
+			fullscreen_shell_unstable_v1_client_protocol_h,
+			fullscreen_shell_unstable_v1_protocol_c,
+		],
+		'dep_objs': [
+			dep_wayland_client,
+			dep_drm_glue,
+			dep_libdrm,
+			dep_libm
+		],
+		'deps': [ 'egl', 'glesv2', 'gbm' ],
+		'options': [ 'renderer-gl' ]
+	},
 	{
 		'name': 'dmabuf-v4l',
 		'sources': [
@@ -176,7 +203,8 @@ foreach t : simple_clients
 			t_name, t.get('sources'),
 			include_directories: common_inc,
 			dependencies: t_deps,
-			install: true
+			install: true,
+			install_dir: dir_bin
 		)
 	endif
 endforeach
@@ -255,7 +283,8 @@ foreach t : tools_list
 			t.get('sources'),
 			include_directories: common_inc,
 			dependencies: t.get('deps', []),
-			install: true
+			install: true,
+			install_dir: dir_bin
 		)
 	endif
 endforeach
@@ -344,7 +373,8 @@ if get_option('demo-clients')
 			t_name, t_srcs,
 			include_directories: common_inc,
 			dependencies: t_deps,
-			install: true
+			install: true,
+			install_dir: dir_bin,
 		)
 	endforeach
 endif
@@ -359,7 +389,7 @@ if get_option('shell-desktop')
 		input_method_unstable_v1_protocol_c,
 		include_directories: common_inc,
 		dependencies: dep_toytoolkit,
-		install_dir: get_option('libexecdir'),
+		install_dir: dir_libexec,
 		install: true
 	)
 	env_modmap += 'weston-keyboard=@0@;'.format(exe_keyboard.full_path())
@@ -371,7 +401,7 @@ if get_option('shell-desktop')
 		weston_screenshooter_protocol_c,
 		include_directories: common_inc,
 		dependencies: dep_toytoolkit,
-		install_dir: get_option('bindir'),
+		install_dir: dir_bin,
 		install: true
 	)
 	env_modmap += 'weston-screenshooter=@0@;'.format(exe_shooter.full_path())
@@ -383,7 +413,7 @@ if get_option('shell-desktop')
 		weston_desktop_shell_protocol_c,
 		include_directories: common_inc,
 		dependencies: dep_toytoolkit,
-		install_dir: get_option('libexecdir'),
+		install_dir: dir_libexec,
 		install: true
 	)
 	env_modmap += 'weston-desktop-shell=@0@;'.format(exe_shell_desktop.full_path())
@@ -401,7 +431,7 @@ if get_option('shell-ivi')
 		include_directories: common_inc,
 		dependencies: dep_toytoolkit,
 		install: true,
-		install_dir: get_option('libexecdir')
+		install_dir: dir_libexec
 	)
 	env_modmap += 'weston-ivi-shell-user-interface=@0@;'.format(exe_shell_ivi_ui.full_path())
 endif

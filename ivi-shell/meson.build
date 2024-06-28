@@ -25,7 +25,7 @@ if get_option('shell-ivi')
 	)
 	env_modmap += 'ivi-shell.so=@0@;'.format(plugin_shell_ivi.full_path())
 
-	install_headers('ivi-layout-export.h', subdir: 'weston')
+	install_headers('ivi-layout-export.h', subdir: '/usr/qvp/include/weston')
 
 	srcs_ivi_hmi = [
 		'hmi-controller.c',

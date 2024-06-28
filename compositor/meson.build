@@ -47,9 +47,10 @@ exe_weston = executable(
 	include_directories: common_inc,
 	dependencies: dep_libexec_weston,
 	install_rpath: dir_module_weston,
-	install: true
+	install: true,
+	install_dir: dir_bin
 )
-install_headers('weston.h', subdir: 'weston')
+install_headers('weston.h', subdir: '/usr/qvp/include/weston')
 
 pkgconfig.generate(
 	filebase: 'weston',

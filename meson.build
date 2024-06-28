@@ -1,6 +1,6 @@
 project('weston',
 	'c',
-	version: '10.0.2',
+	version: '10.0.0', #Updated from 10.0.2 to resolve compilation issue with silicon
 	default_options: [
 		'warning_level=3',
 		'c_std=gnu99',
@@ -27,11 +27,12 @@ else
 	error('Bad versions in meson.build: libweston_major is too low')
 endif
 
-dir_prefix = get_option('prefix')
+dir_prefix = '/usr/qvp'
 dir_bin = join_paths(dir_prefix, get_option('bindir'))
 dir_data = join_paths(dir_prefix, get_option('datadir'))
-dir_include_libweston = 'libweston-@0@'.format(libweston_major)
+dir_include_libweston = join_paths('/usr/qvp/include','libweston-@0@'.format(libweston_major))
 dir_include_libweston_install = join_paths(dir_include_libweston, 'libweston')
+dir_include_libweston_private_install = join_paths(dir_include_libweston, 'libweston-private')
 dir_lib = join_paths(dir_prefix, get_option('libdir'))
 dir_libexec = join_paths(dir_prefix, get_option('libexecdir'))
 dir_module_weston = join_paths(dir_lib, 'weston')
@@ -40,6 +41,7 @@ dir_data_pc = join_paths(dir_data, 'pkgconfig')
 dir_lib_pc = join_paths(dir_lib, 'pkgconfig')
 dir_man = join_paths(dir_prefix, get_option('mandir'))
 dir_protocol_libweston = join_paths('libweston-@0@'.format(libweston_major), 'protocols')
+dir_weston_shared = '/usr/qvp/include/weston-shared'
 
 public_inc = include_directories('include')
 common_inc = [ include_directories('.'), public_inc ]
