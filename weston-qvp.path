@@ -1,0 +1,10 @@
+[Unit]
+Description=Watch for vgpu_display.cfg file
+After=qvp-vgpu-graphics-init.service qvp-vgpu-display-init.service
+Before=weston-qvp.service
+
+[Path]
+PathExists=/etc/qvp/vgpu_display.cfg
+
+[Install]
+WantedBy=multi-user.target
